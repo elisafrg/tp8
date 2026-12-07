@@ -1,13 +1,11 @@
 package champollion;
 
 public class ServicePrevu {
-    public final UE ue;
     public static  int volumeCM;
     public static int volumeTD;
     public static int volumeTP;
 
-    public ServicePrevu(UE ue, int volumeCM, int volumeTD, int volumeTP) {
-        this.ue = ue;
+    public ServicePrevu( int volumeCM, int volumeTD, int volumeTP) {
         this.volumeCM = volumeCM;
         this.volumeTD = volumeTD;
         this.volumeTP = volumeTP;

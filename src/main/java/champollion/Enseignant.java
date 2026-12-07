@@ -19,16 +19,12 @@ public class Enseignant extends Personne {
         super(nom, email);
     }
 
-    /**
-     * Calcule le nombre total d'heures prévues pour cet enseignant en "heures équivalent TD" Pour le calcul : 1 heure
-     * de cours magistral vaut 1,5 h "équivalent TD" 1 heure de TD vaut 1h "équivalent TD" 1 heure de TP vaut 0,75h
-     * "équivalent TD"
-     *
-     * @return le nombre total d'heures "équivalent TD" prévues pour cet enseignant, arrondi à l'entier le plus proche
-     *
-     */
     public int heuresPrevues() {
-        return (int) Math.round(1.5 * ServicePrevu.getVolumeCM() + ServicePrevu.getVolumeTD() + 0.75*ServicePrevu.getVolumeTP());
+        double total = 0.0;
+        for (ServicePrevu sp : enseignements.values()) {
+            total += 1.5 * sp.getVolumeCM() + sp.getVolumeTD() + 0.75 * sp.getVolumeTP();
+        }
+        return (int) Math.round(total);
     }
 
     /**
@@ -41,21 +37,16 @@ public class Enseignant extends Personne {
      *
      */
     public int heuresPrevuesPourUE(UE ue) {
-        // TODO: Implémenter cette méthode
-        throw new UnsupportedOperationException("Pas encore implémenté");
-    }
+            ServicePrevu sp = enseignements.get(ue);
+            if (sp == null) {
+                return 0;
+            }
+            return sp.heuresEquivalentTD();
+        }
 
-    /**
-     * Ajoute un enseignement au service prévu pour cet enseignant
-     *
-     * @param ue l'UE concernée
-     * @param volumeCM le volume d'heures de cours magistral
-     * @param volumeTD le volume d'heures de TD
-     * @param volumeTP le volume d'heures de TP
-     */
     public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
-        ServicePrevu s = new ServicePrevu(ue, volumeCM,volumeTD,volumeTP);
-
+        ServicePrevu s = new ServicePrevu(volumeCM,volumeTD,volumeTP);
+        enseignements.put(ue, s) ;
     }
 
 }
