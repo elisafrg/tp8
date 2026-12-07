@@ -23,15 +23,15 @@ public class ServicePrevu {
         return volumeTP;
     }
 
-    public void setVolumeCM(int v){
+    public void ajoutVolumeCM(int v){
         this.volumeCM += v ;
 
     }
-    public void setVolumeTD(int v){
+    public void ajoutVolumeTD(int v){
         this.volumeTD += v ;
 
     }
-    public void setVolumeTP(int v){
+    public void ajoutVolumeTP(int v){
         this.volumeTP += v ;
 
     }

@@ -18,4 +18,29 @@ public class Intervention {
         this.ue = ue;
         this.type = type;
     }
+
+    public boolean isAnnulee() {
+        return annulee;
+    }
+
+    public int getDuree() {
+        return duree;
+    }
+
+    public int getHeureDebut() {
+        return heureDebut;
+    }
+
+    public LocalDate getDate() {
+        return date;
+    }
+
+    public TypeIntervention getType() {
+        return type;
+    }
+
+    public UE getUe() {
+        return ue;
+    }
+
 }

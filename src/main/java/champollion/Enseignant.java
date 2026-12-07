@@ -11,9 +11,9 @@ import java.util.Map;
  */
 public class Enseignant extends Personne {
 
-    public List<UE> Serviceprevu = new ArrayList<>() ;
-    public List<TypeIntervention> Interventionplanifiees = new ArrayList<>() ;
-    public Map<UE,ServicePrevu> enseignements = new HashMap<>() ;
+    public List<UE> Serviceprevu = new ArrayList<>();
+    public List<TypeIntervention> interventionPlanifiees = new ArrayList<>();
+    public Map<UE, ServicePrevu> enseignements = new HashMap<>();
 
     public Enseignant(String nom, String email) {
         super(nom, email);
@@ -37,16 +37,58 @@ public class Enseignant extends Personne {
      *
      */
     public int heuresPrevuesPourUE(UE ue) {
-            ServicePrevu sp = enseignements.get(ue);
-            if (sp == null) {
-                return 0;
-            }
-            return sp.heuresEquivalentTD();
+        ServicePrevu sp = enseignements.get(ue);
+        if (sp == null) {
+            return 0;
         }
-
-    public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
-        ServicePrevu s = new ServicePrevu(volumeCM,volumeTD,volumeTP);
-        enseignements.put(ue, s) ;
+        return sp.heuresEquivalentTD();
     }
 
+    public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
+        ServicePrevu sp = enseignements.get(ue);
+        if (sp == null) {
+            enseignements.put(ue, new ServicePrevu(volumeCM, volumeTD, volumeTP));
+        } else {
+            sp.ajoutVolumeCM(volumeCM);
+            sp.ajoutVolumeTD(volumeTD);
+            sp.ajoutVolumeTP(volumeTP);
+        }
+    }
+
+    public void ajouteIntervention(Intervention interv) {
+        if (interv == null) {
+            throw new IllegalArgumentException("L'intervention ne peut pas être nulle"); }
+        if (!interv.isAnnulee()) {
+            int restant = resteAPlanifier(interv.getUe(), interv.getType());
+            if (interv.getDuree() > restant) {
+                throw new IllegalArgumentException(
+                    "Dépassement du service prévu pour l'UE " + interv.getUe()
+                        + " en " + interv.getType()
+                        + " (reste à planifier : " + restant + "h, demandé : " + interv.getDuree() + "h)"
+                );
+            }
+        }
+        interventionPlanifiees.add(interv);
+    }
+
+
+    public int resteAPlanifier(UE ue, TypeIntervention type) {
+        int volumePrevu = 0;
+        ServicePrevu sp = enseignements.get(ue);
+        if (sp != null && type != null) {
+            switch (type) {
+                case CM -> volumePrevu = sp.getVolumeCM();
+                case TD -> volumePrevu = sp.getVolumeTD();
+                case TP -> volumePrevu = sp.getVolumeTP();
+            }
+        }
+
+        int dejaPlanifie = 0;
+        for (Intervention interv : interventionPlanifiees) {
+            if (!interv.annulee && ue != null && ue.equals(interv.ue) && type == interv.type) {
+                dejaPlanifie += interv.duree;
+            }
+        }
+        return volumePrevu - dejaPlanifie;
+    }
 }
