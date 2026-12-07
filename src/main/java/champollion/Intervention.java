@@ -5,7 +5,7 @@ import java.time.LocalDate;
 public class Intervention {
     public final LocalDate date;
     public final int duree;
-    public final boolean annulee;
+    public final boolean annulee ;
     public final int heureDebut;
     public final UE ue;
     public final TypeIntervention type;
