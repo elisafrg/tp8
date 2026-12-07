@@ -47,10 +47,10 @@ public class Enseignant extends Personne {
         if (interv == null) {
             throw new IllegalArgumentException("L'intervention ne peut pas être nulle"); }
         if (!interv.isAnnulee()) {
-            int restant = resteAPlanifier(interv.getUe(), interv.getType());
+            int restant = resteAPlanifier(interv.getMatiere(), interv.getType());
             if (interv.getDuree() > restant) {
                 throw new IllegalArgumentException(
-                    "Dépassement du service prévu pour l'UE " + interv.getUe()
+                    "Dépassement du service prévu pour l'UE " + interv.getMatiere()
                         + " en " + interv.getType()
                         + " (reste à planifier : " + restant + "h, demandé : " + interv.getDuree() + "h)"
                 );
@@ -73,7 +73,7 @@ public class Enseignant extends Personne {
 
         int dejaPlanifie = 0;
         for (Intervention interv : interventionPlanifiees) {
-            if (!interv.isAnnulee() && ue != null && ue.equals(interv.getUe()) && type == interv.getType()) {
+            if (!interv.isAnnulee() && ue != null && ue.equals(interv.getMatiere()) && type == interv.getType()) {
                 dejaPlanifie += interv.getDuree();
             }
         }
