@@ -1,9 +1,9 @@
 package champollion;
 
 public class ServicePrevu {
-    public static  int volumeCM;
-    public static int volumeTD;
-    public static int volumeTP;
+    public  int volumeCM;
+    public  int volumeTD;
+    public  int volumeTP;
 
     public ServicePrevu( int volumeCM, int volumeTD, int volumeTP) {
         this.volumeCM = volumeCM;
@@ -11,15 +11,15 @@ public class ServicePrevu {
         this.volumeTP = volumeTP;
     }
 
-    public static  int getVolumeCM() {
+    public int getVolumeCM() {
         return volumeCM;
     }
 
-    public static int getVolumeTD() {
+    public int getVolumeTD() {
         return volumeTD;
     }
 
-    public static int getVolumeTP() {
+    public  int getVolumeTP() {
         return volumeTP;
     }
 
