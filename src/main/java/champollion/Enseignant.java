@@ -1,5 +1,6 @@
 package champollion;
 
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,9 +11,9 @@ import java.util.Map;
  */
 public class Enseignant extends Personne {
 
-    public List<UE> Serviceprevu = new  arrayList()<> ;
-    public List<TypeIntervention> Interventionplanifiees = new arrayList()<> ;
-    public Map<UE,ServicePrevu> enseignements = new Map<>()
+    public List<UE> Serviceprevu = new ArrayList<>() ;
+    public List<TypeIntervention> Interventionplanifiees = new ArrayList<>() ;
+    public Map<UE,ServicePrevu> enseignements = new HashMap<>() ;
 
     public Enseignant(String nom, String email) {
         super(nom, email);
@@ -27,7 +28,7 @@ public class Enseignant extends Personne {
      *
      */
     public int heuresPrevues() {
-        return 1.5* ServicePrevu.getVolumeCM() + ServicePrevu.getVolumeTD() + 0.75*ServicePrevu.getVolumeTP();
+        return (int) Math.round(1.5 * ServicePrevu.getVolumeCM() + ServicePrevu.getVolumeTD() + 0.75*ServicePrevu.getVolumeTP());
     }
 
     /**
@@ -53,7 +54,8 @@ public class Enseignant extends Personne {
      * @param volumeTP le volume d'heures de TP
      */
     public void ajouteEnseignement(UE ue, int volumeCM, int volumeTD, int volumeTP) {
-        ServicePrevu Service = new ServicePrevu(ue, volumeCM,volumeTD,volumeTP);
+        ServicePrevu s = new ServicePrevu(ue, volumeCM,volumeTD,volumeTP);
+
     }
 
 }
