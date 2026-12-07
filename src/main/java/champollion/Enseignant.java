@@ -8,7 +8,6 @@ import java.util.Map;
 
 public class Enseignant extends Personne {
 
-    public List<UE> Serviceprevu = new ArrayList<>();
     public List<Intervention> interventionPlanifiees = new ArrayList<>();
     public Map<UE, ServicePrevu> enseignements = new HashMap<>();
 
