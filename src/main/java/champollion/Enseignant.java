@@ -12,7 +12,7 @@ import java.util.Map;
 public class Enseignant extends Personne {
 
     public List<UE> Serviceprevu = new ArrayList<>();
-    public List<TypeIntervention> interventionPlanifiees = new ArrayList<>();
+    public List<Intervention> interventionPlanifiees = new ArrayList<>();
     public Map<UE, ServicePrevu> enseignements = new HashMap<>();
 
     public Enseignant(String nom, String email) {
@@ -85,8 +85,8 @@ public class Enseignant extends Personne {
 
         int dejaPlanifie = 0;
         for (Intervention interv : interventionPlanifiees) {
-            if (!interv.annulee && ue != null && ue.equals(interv.ue) && type == interv.type) {
-                dejaPlanifie += interv.duree;
+            if (!interv.isAnnulee() && ue != null && ue.equals(interv.getUe()) && type == interv.getType()) {
+                dejaPlanifie += interv.getDuree();
             }
         }
         return volumePrevu - dejaPlanifie;
